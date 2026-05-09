@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro-X Elite | דף מוצר מתקדם</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">Pro-X Store</div>
+            <ul class="nav-links">
+                <li><a href="#">בית</a></li>
+                <li><a href="#">מוצרים</a></li>
+                <li><a href="#">צור קשר</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="product-gallery">
+            <div class="main-image">
+                <img src="images/black-main.jpg" id="current-main-img" alt="Main View">
+            </div>
+            <div class="thumbnail">
+                <img src="images/black-main.jpg" id="thumb-1" alt="Angle 1" onclick="updateMain(this.src)">
+            </div>
+            <div class="thumbnail">
+                <img src="images/black-side.jpg" id="thumb-2" alt="Angle 2" onclick="updateMain(this.src)">
+            </div>
+            <div class="thumbnail">
+                <img src="images/black-back.jpg" id="thumb-3" alt="Angle 3" onclick="updateMain(this.src)">
+            </div>
+        </section>
+
+        <section class="product-info">
+            <h1>נעלי ריצה Pro-X Elite</h1>
+            <p class="price">450 ₪</p>
+            <p class="description">נעלי ריצה מקצועיות עם טכנולוגיית בלימת זעזועים מתקדמת.</p>
+
+            <form class="order-form">
+                <div class="form-group">
+                    <label>בחר צבע:</label>
+                    <div class="color-options">
+                        <label class="color-radio">
+                            <input type="radio" name="color" value="black" checked onclick="changeColor('black')">
+                            <span class="color-btn black-btn">שחור</span>
+                        </label>
+                        <label class="color-radio">
+                            <input type="radio" name="color" value="blue" onclick="changeColor('blue')">
+                            <span class="color-btn blue-btn">כחול</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="size">מידה:</label>
+                    <select id="size" required>
+                        <option value="">בחר מידה</option>
+                        <option>40</option>
+                        <option>42</option>
+                        <option>44</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">תאריך משלוח:</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">אימייל:</label>
+                    <input type="email" id="email" placeholder="name@mail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label><input type="checkbox" required> אישור תקנון</label>
+                </div>
+
+                <button type="submit" class="submit-btn">הוסף לסל</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Pro-X Store</p>
+    </footer>
+
+    <script>
+        // מחליף את התמונה הגדולה בלחיצה על תמונה קטנה
+        function updateMain(src) {
+            document.getElementById('current-main-img').src = src;
+        }
+
+        // מחליף את כל הסט (3 תמונות) כשבוחרים צבע
+        function changeColor(color) {
+            const main = document.getElementById('current-main-img');
+            const t1 = document.getElementById('thumb-1');
+            const t2 = document.getElementById('thumb-2');
+            const t3 = document.getElementById('thumb-3');
+
+            // עדכון נתיבים - וודא שהקבצים בתיקייה תואמים לשמות האלו
+            main.src = `images/${color}-main.jpg`;
+            t1.src = `images/${color}-main.jpg`;
+            t2.src = `images/${color}-side.jpg`;
+            t3.src = `images/${color}-back.jpg`;
+        }
+    </script>
+</body>
+
+</html>
